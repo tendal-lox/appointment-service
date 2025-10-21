@@ -1,0 +1,33 @@
+{
+  "type": "module",
+  "scripts": {
+    "clean": "rimraf dist",
+    "build": "yarn clean && tsc -p tsconfig.json && copyfiles \"src/**/*.graphql\" dist",
+    "start": "pm2 start dist/src/main.js && pm2 logs",
+    "dev": "nodemon --watch src --exec ts-node src/main.ts"
+  },
+  "dependencies": {
+    "awilix": "^12.0.5",
+    "dotenv": "^17.2.2",
+    "fastify": "^5.6.1",
+    "graphql": "^16",
+    "mercurius": "^16.3.0",
+    "pg": "^8.16.3",
+    "reflect-metadata": "^0.2.2",
+    "typeorm": "^0.3.27",
+    "uuid": "^13.0.0"
+  },
+  "packageManager": "yarn@4.10.3",
+  "devDependencies": {
+    "@types/copyfiles": "^2",
+    "@types/node": "^24.6.2",
+    "@types/pg": "^8",
+    "copyfiles": "^2.4.1",
+    "nodemon": "^3.1.10",
+    "rimraf": "^6.0.1",
+    "ts-node": "^10.9.2",
+    "ts-node-dev": "^2.0.0",
+    "tsconfig-paths": "^4.2.0",
+    "typescript": "^5.9.3"
+  }
+}

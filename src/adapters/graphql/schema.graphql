@@ -1,0 +1,24 @@
+type Appointment {
+  id: ID!
+  title: String!
+  description: String
+  startAt: String!
+  endAt: String!
+  createdAt: String!
+}
+
+type Query {
+  appointment(id: ID!): Appointment
+  appointments(limit: Int, offset: Int): [Appointment!]!
+}
+
+input CreateAppointmentInput {
+  title: String!
+  description: String
+  startAt: String!
+  endAt: String!
+}
+
+type Mutation {
+  createAppointment(input: CreateAppointmentInput!): Appointment!
+}

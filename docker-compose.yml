@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:latest
+    container_name: appointments-postgres
+    environment:
+      POSTGRES_DB: appointment
+      POSTGRES_USER: psql
+      POSTGRES_PASSWORD: psql
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U psql -d appointment"]
+      interval: 10s
+      retries: 5
+      timeout: 5s
+    restart: unless-stopped
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "20m"
+        max-file: "3"
+
+  migrate:
+    image: postgres:alpine
+    depends_on:
+      - postgres
+    volumes:
+      - ./migrations:/scripts
+    entrypoint: ["/bin/sh", "-c", "until pg_isready -h postgres -U psql; do sleep 5; done; psql -h postgres -U psql -d appointment -f /scripts/init.sql"]
+    environment:
+      PGPASSWORD: psql
+    restart: "no"
+
+volumes:
+  pgdata:
